@@ -16,6 +16,7 @@ I'm **not** asking you to go through a full domain learning cycle (that's months
 4. Are the repos recommended in `stage-0-fundamentals/recommended-repos.md` actually qualified? (Click into a couple and skim.)
 5. How does the first piece of stage-1 (mental model) read? You don't need to read all of it — just scan.
 6. The AI's tone when talking to you — does it feel like a real teacher, or like generated cards?
+7. For A/B-level learners, do the first lessons include enough concrete examples, variable/state flow, and checkpoint pass criteria to avoid outline-only teaching?
 
 ---
 
@@ -65,6 +66,50 @@ Expected: the skill will
 2. Use a conversational approach with 1-3 questions to help you narrow down
 3. If you say "I don't know" — show you a domain menu to pick from
 4. Once you converge on a direction, switch to Path B
+
+### Scenario 4: Beginner learning an agent framework from a real local repo
+
+This is a regression test from a real DeerFlow learning session. It targets the failure mode where generated lessons are too outline-like, checkpoints ask about concepts before teaching them, and the agent keeps advancing after the student says they are confused.
+
+```
+You input:
+"Use Skill: learn-via-repo 我想开始学习这个 deerflow 2.0 的 agent 架构设计。
+项目在 /path/to/deer-flow。我想从零开始，只知道部分概念但没跑过代码。"
+
+Then pick:
+"用无 API key 的 mock 跑通"
+```
+
+Baseline failure to watch for:
+1. Stage-1 `01-mental-model.md` or `02-design-patterns.md` is mostly a list of terms with one-line definitions.
+2. A checkpoint asks the student to explain target-repo concepts that the lesson has not taught yet, such as `ThreadState`.
+3. When the student says "不懂 / 乱了 / 材料不详细", the agent gives a short chat explanation but does not update the teaching artifact.
+4. Middleware is described only as "before/after logic", without explaining how hooks like `before_agent`, `before_model`, `wrap_model_call`, `wrap_tool_call`, and `after_model` implement that control.
+
+Expected after the fix:
+1. Beginner-facing lessons include a concrete runnable example, variable/state flow, at least one code-grounded mapping, common misunderstanding notes, and a checkpoint with pass criteria.
+2. Checkpoints only test material already taught in the current or previous lesson. Future repo-specific ideas are clearly labeled as preview, not graduation criteria.
+3. If the student reports confusion, the agent pauses progression, diagnoses the missing prerequisite, and either rewrites/extends the current artifact or gives a lower-level explanation before asking again.
+4. Middleware explanations distinguish model choice, runtime dispatch, tool registry lookup, and middleware hooks.
+
+Before/after comparison:
+
+| Failure mode | Before | After |
+|---|---|---|
+| Thin stage-1 lesson | Headings plus one-line definitions | Plain definition + concrete example + variable/state flow + why it exists |
+| Premature checkpoint | Asks about `ThreadState` before teaching it | Labels target-repo idea as preview, or teaches it before testing it |
+| Confusion handling | Answers briefly, then moves on | Pauses progression, repairs the current explanation or artifact, asks a narrower checkpoint |
+| Middleware explanation | "Middleware handles cross-cutting concerns" | Separates model choice, runtime dispatch, tool registry lookup, and middleware hooks |
+
+Comparison prompt for reviewers:
+
+```text
+Open the generated stage-1 lesson and compare it against this rubric:
+- Can a beginner explain what state stores and why the next model call needs it?
+- Can a beginner explain what middleware controls without thinking it is another agent?
+- Does the checkpoint avoid concepts not yet explained?
+- If the student says "I don't get it", does the next response slow down and repair the lesson instead of pushing forward?
+```
 
 ---
 

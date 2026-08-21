@@ -18,6 +18,7 @@ Core ideas:
 3. **AI doesn't make up code on the fly**: every "minimal implementation" references real, runnable, community-vetted code (V2 lesson learned)
 4. **Methodology strictly enforced**: Minimal Comparison Method (five steps) + Feynman checks + semantic waves + three-layer progression + Checkpoint A/B
 5. **Stop after generating artifacts**: wait for the user to actively start the lesson — never skip concept checkpoints
+6. **Beginner-safe material**: A/B-level lessons must be concrete enough to learn from, not outline-like definitions; see `references/beginner-lesson-quality.md`
 
 ## Triggers
 
@@ -49,6 +50,7 @@ After the user first triggers the skill, the AI will:
 - Skip Feynman checks and dive straight into the code (even if you say "I get it")
 - Show you complex repo code without first showing a minimal implementation
 - Recommend a beginner repo based on memory (must be WebSearch + WebFetch verified + user evaluation)
+- Push forward after you say the lesson is confusing; the current concept or artifact gets repaired first
 
 ## What You'll Get (artifact structure)
 
@@ -327,6 +329,8 @@ Final: root README.md + meta/progress.md (empty initial template)
 - Don't start the lesson from entry.ts / index.ts — "always start from one request path"
 - Recommended beginner repos in stage-0 must not be built on mature frameworks of the target domain (see `forbidden-list.md` §5)
 - Cross-domain anchors live in `references/multi-domain-examples.md` §1
+- A/B-level stage-0 and stage-1 lessons must satisfy `references/beginner-lesson-quality.md`: concrete observed example, variable/state flow, why it exists, common confusion, repo mapping, checkpoint pass criteria
+- Checkpoints must only test concepts already taught in the current or previous lesson. Future repo-specific ideas can be labeled "Preview", but not used as pass/fail gates.
 
 ### Phase 4: Stop, wait for the user to start the lesson
 
@@ -385,6 +389,7 @@ Specific playbook:
   - Scenario E: 60-minute deep read of one file
   - Scenario F: companion pacing during stage-0 hands-on
 - **Methodology core**: `references/methodology.md` (Minimal Comparison Method + Feynman + semantic waves + three-layer progression + code navigation)
+- **Beginner lesson quality**: `references/beginner-lesson-quality.md` (required when the learner is A/B-level or reports confusion)
 - **Cross-domain anchors**: `references/multi-domain-examples.md`
 - **Things never allowed**: `references/forbidden-list.md`
 

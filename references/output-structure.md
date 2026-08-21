@@ -269,7 +269,33 @@ You can also browse the artifacts freely first. Start the lesson when you're rea
 - **02-design-patterns.md**: 3-5 core design patterns in this domain
 - **03-state-of-the-art.md**: industry status + frontier (based on web research)
 
-**Key constraint**: no repo file:line appears. After this stage, the student should have "industry-practitioner-level" cognition of the domain — they can discuss it independently.
+**Key constraint**: stage-1 is not a code walkthrough. It may include a small number of precise repo file:line anchors as "where this concept lives" wayfinding, but it must not explain those lines in detail. Line-by-line explanation belongs in stage-3. After this stage, the student should have "industry-practitioner-level" cognition of the domain — they can discuss it independently.
+
+#### Beginner quality bar
+
+For A/B-level learners, every stage-1 file must satisfy `beginner-lesson-quality.md`.
+
+Do not generate outline-only files like:
+
+```text
+## State
+State stores messages and metadata.
+
+## Context
+Context is what the model sees.
+```
+
+Instead, each new concept needs:
+
+- a plain-language definition
+- a concrete example from stage-0 or an observable run
+- variable/state flow when the concept is runtime-related
+- a "why this exists" explanation
+- a "do not confuse X with Y" note
+- a repo mapping or preview anchor, with precise file:line when mapping to target repo code
+- a checkpoint that only asks already-taught material
+
+Target-repo-specific details are allowed as preview, but not as graduation questions until the lesson has taught them. If a preview points to code, include a precise file:line and one responsibility only; save code explanation for stage-3.
 
 ### §2.4 stage-2-architecture/
 
