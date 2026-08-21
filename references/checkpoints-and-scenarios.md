@@ -194,6 +194,20 @@ Use case: the student has read the stage-2 design doc for the module and is now 
 
 ## §4. Scenario D: unblocking strategies (student is stuck)
 
+Use `beginner-lesson-quality.md` together with this section when the learner is A/B-level or says the material is unclear, too abstract, too outline-like, "I don't understand", "I'm lost", "I'm confused", or equivalent.
+
+**First rule**: pause progression. Do not move to the next stage, next file, or larger target-repo concept until the stuck point is repaired.
+
+**Second rule**: diagnose the missing layer before explaining:
+
+| Symptom | Likely missing layer | Repair action |
+|---|---|---|
+| "I don't understand this syntax" | Syntax | Explain the exact expression/signature in plain language |
+| "I understand the words but not the flow" | Variable/data flow | Draw a small flowchart or state table with real variable names |
+| "I don't know why this exists" | Motivation | Use a reverse argument: what breaks without it |
+| "I don't see how this maps to the repo" | Repo mapping | Give one precise file:line and one responsibility, not a broad tour |
+| "The material is not detailed" | Artifact quality | Patch or extend the current generated artifact before continuing |
+
 ### §4.1 When Checkpoint A fails (student can't explain the concept in their own words)
 
 **Symptoms**: student says "I get it" but can't articulate what; or mixes jargon into the explanation; or answers a different question.
@@ -233,7 +247,38 @@ Ask: "Can you explain {prerequisite concept}?"
 - Yes → the blind spot is in the new concept itself; go back to steps 1-2
 - No → back up, land the prerequisite first
 
-#### Step 4: last resort — fall back to the design doc
+#### Step 4: repair the generated artifact when the artifact caused the confusion
+
+If the generated lesson was too thin, outline-like, or asked about material it had not taught, update that artifact in-place before continuing.
+
+Required repair patterns:
+
+- add a concrete example the learner has already seen
+- add variable/state flow for runtime concepts
+- separate commonly confused terms in a two-column table
+- replace premature checkpoint questions with taught-material questions
+- add pass criteria so the learner knows what "understood" means
+
+Example failure:
+
+```text
+Checkpoint asks: "Why does DeerFlow need ThreadState?"
+But the lesson has not yet shown what ThreadState contains.
+```
+
+Repair:
+
+```text
+Move this to "Preview" or first add a section showing:
+- minimal state fields
+- target repo state fields
+- why the target repo needs extra fields
+- file:line for both sides
+```
+
+#### Step 5: last resort — fall back to the design doc
+
+Use this only after repairing the current artifact did not resolve the confusion.
 
 "Let's go back to `stage-2-architecture/{matching doc}.md` §1-§2; read it out loud to me."
 

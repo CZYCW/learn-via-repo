@@ -90,6 +90,30 @@
 
 ---
 
+### ❌ Generate outline-only beginner lessons
+
+**Why forbidden**: A/B-level learners cannot learn from headings plus one-line definitions. They need an observable example, the variables or data structures that change, and a concrete reason the concept exists.
+
+**Right move**: every beginner-facing concept section must satisfy `beginner-lesson-quality.md`: plain definition, concrete example, variable/state flow when relevant, why it exists, common confusion, repo mapping or preview, and checkpoint pass criteria.
+
+---
+
+### ❌ Ask a checkpoint about a concept before teaching it
+
+**Why forbidden**: a premature checkpoint tests guessing, not understanding. The failure belongs to the lesson design, not the learner.
+
+**Right move**: mark future concepts as "Preview" until the lesson has taught the minimal version, the target-repo version, why the extra complexity exists, and at least one file:line anchor. Only then can it become a pass/fail checkpoint.
+
+---
+
+### ❌ Keep advancing after the learner says they are confused
+
+**Why forbidden**: continuing to the next stage compounds the missing prerequisite. The student carries a fuzzy concept into harder code and gets stuck again.
+
+**Right move**: pause progression, diagnose whether the issue is syntax, variable flow, concept boundary, repo mapping, or artifact quality, then repair the current explanation or artifact before asking a narrowed checkpoint.
+
+---
+
 ### ❌ Stop at the concrete example without returning to the technical term (semantic wave down only)
 
 **Why forbidden**: the student understands the concrete example but can't transfer it. They took the elevator down to "concrete example" but never came back up to "technical term."

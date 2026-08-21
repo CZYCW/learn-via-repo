@@ -142,6 +142,7 @@ A few core principles you should know:
 | [references/walkthrough-examples-multi-domain.md](./references/walkthrough-examples-multi-domain.md) | People who want cross-domain examples | Web / DB — two full mini walkthroughs |
 | [references/exercises-template.md](./references/exercises-template.md) | People writing the problem set | Templates for the three problem categories |
 | [references/checkpoints-and-scenarios.md](./references/checkpoints-and-scenarios.md) | People running the lessons | Checkpoint A/B + 6 teaching scenario templates |
+| [references/beginner-lesson-quality.md](./references/beginner-lesson-quality.md) | People testing beginner flows | Quality bar for A/B-level lessons and confusion recovery |
 | [references/forbidden-list.md](./references/forbidden-list.md) | Everyone | Teaching red lines (things you must not do) |
 | [references/multi-domain-examples.md](./references/multi-domain-examples.md) | Cross-domain use | Abstract-concept-to-concrete-implementation mapping for 5+ domains |
 | [references/theory.md](./references/theory.md) | People curious about the methodology's roots | 11 education / IA theories backing the method |
